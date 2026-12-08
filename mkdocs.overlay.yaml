@@ -1,0 +1,28 @@
+INHERIT: mkdocs.yaml
+site_name: vLLM 한국어 문서
+site_url: !ENV SITE_URL
+edit_uri: ''
+
+theme:
+  custom_dir: vllm-kr-overrides
+  language: ko
+  font: false
+  palette:
+    scheme: default
+    primary: indigo
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.prune
+    - search.highlight
+
+extra_javascript:
+  - mkdocs/javascript/mathjax.js
+  - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+validation:
+  links:
+    absolute_links: warn

@@ -72,10 +72,6 @@ def report_translations(sources: dict[Path, tuple[str, bytes]]) -> None:
         path = page.relative_to(docs)
         marker = SOURCE_BLOB.search(page.read_text(encoding="utf-8"))
         source = sources.get(path)
-        if path == Path("index.md"):
-            if marker is None:
-                continue
-            source = sources.get(Path("README.md"))
         if source is None:
             status = "Source missing"
         elif marker is None:
@@ -96,7 +92,7 @@ def main(checkout: Path) -> None:
     sources = read_sources(checkout, revision)
     added, changed, removed = sync_mirror(sources)
     report_translations(sources)
-    if not REVISION.exists():
+    if not REVISION.exists() or REVISION.read_text(encoding="ascii").strip() != revision:
         REVISION.write_text(revision + "\n", encoding="ascii")
     print(f"{len(sources)} Markdown files at {revision}: {added} added, {changed} changed, {removed} removed")
 
