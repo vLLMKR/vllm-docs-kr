@@ -1,0 +1,53 @@
+name: Sync upstream vLLM documentation
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 12:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-docs
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out translation repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update upstream snapshot
+        run: |
+          upstream_checkout=$(mktemp -d "$RUNNER_TEMP/vllm-upstream.XXXXXX")
+          git clone --depth 1 --single-branch --branch main --no-tags \
+            https://github.com/vllm-project/vllm.git "$upstream_checkout"
+          python3 scripts/sync_upstream.py "$upstream_checkout" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push snapshot changes
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -A -- upstream/
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          {
+            printf '\n```text\n'
+            git diff --cached --name-status -- upstream/
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync upstream vLLM documentation'
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
