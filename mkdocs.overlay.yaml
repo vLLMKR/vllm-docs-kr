@@ -1,4 +1,4 @@
-INHERIT: mkdocs.yaml
+INHERIT: vllm-upstream.yaml
 site_name: vLLM 한국어 문서
 site_url: !ENV SITE_URL
 edit_uri: ''

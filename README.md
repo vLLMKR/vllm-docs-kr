@@ -8,7 +8,11 @@ The Markdown source lives in [`vllm-project/vllm` under `docs/`](https://github.
 
 On 2026-12-08, `docs.vllm.ai/` redirected to `/en/latest/` and the response identified the `vllm` Read the Docs project. The separate [`vllm-project/vllm-docs`](https://github.com/vllm-project/vllm-docs) renderer uses Next.js and reads the same source Markdown from a submodule.
 
-The site builds the full upstream documentation at the revision recorded in `upstream/REVISION`, including images, examples, and generated API and CLI references. Files in `docs/` overlay the matching upstream paths before the build. Pages without an overlay appear in English.
+The site builds the full upstream documentation at the revision recorded in `upstream/REVISION`, including images, examples, and generated API and CLI references. Files in `docs/` overlay the matching upstream paths before the build. Pages without an overlay appear in English. The shallow checkout omits per-page Git revision dates.
+
+## Upstream integration
+
+Translations use the same Markdown paths, extensions, generated-content markers, and navigation as the main vLLM repository. To test a translation against upstream directly, copy the Markdown and any new assets to their matching paths in an upstream checkout and build it with upstream's documented MkDocs commands. Keep the Korean site theme and publishing workflows here. Upstream would still need to choose how it hosts and navigates between languages. The separate Next.js renderer consumes the main repository's Markdown, so its navigation and Markdown rendering would need a separate check if it becomes the production site.
 
 ## Upstream sync
 

@@ -23,6 +23,8 @@ git -C "$checkout" init --quiet
 git -C "$checkout" fetch --depth 1 --no-tags https://github.com/vllm-project/vllm.git "$revision"
 git -C "$checkout" checkout --quiet --detach FETCH_HEAD
 
+# A shallow snapshot cannot supply trustworthy per-page Git revision dates.
+awk '$0 != "  - git-revision-date-localized"' "$checkout/mkdocs.yaml" > "$checkout/vllm-upstream.yaml"
 cp "$project_root/mkdocs.overlay.yaml" "$checkout/vllm-kr.yaml"
 cp -R "$project_root/overrides" "$checkout/vllm-kr-overrides"
 cp -R "$project_root/docs/." "$checkout/docs/"
