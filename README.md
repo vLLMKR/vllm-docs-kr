@@ -44,6 +44,8 @@ Use Python 3.11 or newer. The script fetches the pinned upstream checkout into a
 ```sh
 python3 -m unittest discover -s tests -v
 bash scripts/build_docs.sh
+python3 scripts/rewrite_doc_links.py
+python3 scripts/rewrite_doc_links.py --check
 python3 scripts/check_site.py
 bash scripts/build_docs.sh serve
 ```
@@ -53,6 +55,8 @@ Open <http://127.0.0.1:8000/> for the preview. Restart the preview after editing
 ## GitHub Pages
 
 The [Pages workflow](.github/workflows/pages.yml) runs tests, a strict build and a rendered HTML check before deployment. The workflow reads the configured Pages URL for each build. Compare the deployed `<meta name="vllm-revision">` with [upstream/REVISION](upstream/REVISION) to verify the source snapshot.
+
+After MkDocs generates the site, [the link rewrite](scripts/rewrite_doc_links.py) changes `docs.vllm.ai` hyperlinks to `https://docs.vllm.kr/` when the destination page and any requested anchor exist. It handles `/en/latest/`, `/en/stable/`, legacy HTML paths, and the old LLM and sampling parameter references. Links to separate projects such as TPU and Ascend stay external when those pages are absent. The check fails if a convertible link remains or a local destination is missing. This publication step leaves Markdown, code examples and the live preview unchanged.
 
 ## Add a translation
 

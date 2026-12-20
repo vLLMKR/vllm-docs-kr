@@ -68,8 +68,13 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.url }}
         run: bash scripts/build_docs.sh
 
-      - name: Check the rendered home and navigation
-        run: python3 scripts/check_site.py
+      - name: Rewrite vLLM documentation links
+        run: python3 scripts/rewrite_doc_links.py
+
+      - name: Check document links, home and navigation
+        run: |
+          python3 scripts/rewrite_doc_links.py --check
+          python3 scripts/check_site.py
 
       - name: Upload GitHub Pages artifact
         if: steps.pages.outputs.url != ''
