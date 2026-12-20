@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block announce %}
-  독립적인 vLLM 한국어 문서 프로젝트입니다. 번역을 마친 페이지는 한국어로, 그 외 페이지는 영문 원문으로 제공됩니다.
-  <a href="https://docs.vllm.ai/en/latest/">vLLM 공식 문서</a>
+{% block extrahead %}
+  {{ super() }}
+  <meta name="vllm-revision" content="{{ config.extra.upstream_revision }}">
 {% endblock %}

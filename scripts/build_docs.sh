@@ -23,11 +23,17 @@ git -C "$checkout" init --quiet
 git -C "$checkout" fetch --depth 1 --no-tags https://github.com/vllm-project/vllm.git "$revision"
 git -C "$checkout" checkout --quiet --detach FETCH_HEAD
 
-# A shallow snapshot cannot supply trustworthy per-page Git revision dates.
-awk '$0 != "  - git-revision-date-localized"' "$checkout/mkdocs.yaml" > "$checkout/vllm-upstream.yaml"
+# Keep upstream hooks and exclusions. A shallow checkout cannot supply revision dates.
+awk '
+  /^  - git-revision-date-localized *$/ { next }
+  { print }
+  /^hooks:/ { print "  - korean_site.py" }
+  /^exclude_docs:/ { print "  mkdocs/overrides/\n  mkdocs/hooks/\n  mkdocs/gen_files/" }
+' "$checkout/mkdocs.yaml" > "$checkout/vllm-upstream.yaml"
 cp "$project_root/mkdocs.overlay.yaml" "$checkout/vllm-kr.yaml"
 cp -R "$project_root/overrides" "$checkout/vllm-kr-overrides"
-cp -R "$project_root/docs/." "$checkout/docs/"
+cp "$project_root/scripts/korean_site.py" "$checkout/"
+python3 "$project_root/scripts/sync_upstream.py" --stage "$checkout" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 cp "$project_root/LICENSE" "$checkout/docs/LICENSE"
 
 python3 -m venv --copies "$checkout/.venv"

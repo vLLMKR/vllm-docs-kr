@@ -1,10 +1,13 @@
 INHERIT: vllm-upstream.yaml
 site_name: vLLM 한국어 문서
 site_url: !ENV SITE_URL
+repo_url: null
 edit_uri: ''
 
 theme:
   custom_dir: vllm-kr-overrides
+  logo: assets/kr/book.svg
+  favicon: assets/kr/book.svg
   language: ko
   font: false
   palette:
@@ -18,6 +21,9 @@ theme:
     - navigation.indexes
     - navigation.prune
     - search.highlight
+
+extra:
+  upstream_revision: !ENV READTHEDOCS_GIT_IDENTIFIER
 
 extra_javascript:
   - mkdocs/javascript/mathjax.js

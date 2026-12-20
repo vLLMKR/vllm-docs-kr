@@ -27,6 +27,9 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
+      - name: Test translation sync and staging
+        run: python3 -m unittest discover -s tests -v
+
       - name: Update upstream snapshot
         run: |
           upstream_checkout=$(mktemp -d "$RUNNER_TEMP/vllm-upstream.XXXXXX")

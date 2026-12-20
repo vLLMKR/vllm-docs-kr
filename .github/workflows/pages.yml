@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'home.md'
       - 'overrides/**'
-      - 'scripts/build_docs.sh'
+      - 'scripts/**'
+      - 'tests/**'
       - 'upstream/REVISION'
       - 'mkdocs.overlay.yaml'
       - 'LICENSE'
@@ -58,10 +60,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test translation sync and staging
+        run: python3 -m unittest discover -s tests -v
+
       - name: Build the documentation
         env:
           SITE_URL: ${{ steps.pages.outputs.url }}
         run: bash scripts/build_docs.sh
+
+      - name: Check the rendered home and navigation
+        run: python3 scripts/check_site.py
 
       - name: Upload GitHub Pages artifact
         if: steps.pages.outputs.url != ''
