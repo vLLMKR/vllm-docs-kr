@@ -4,6 +4,7 @@ LABELS = {
     "Home": "홈",
     "User Guide": "사용자 가이드",
     "Getting Started": "시작하기",
+    "Installation": "설치",
     "Developer Guide": "개발자 가이드",
     "Benchmarking": "벤치마크",
     "API Reference": "API 레퍼런스",
