@@ -12,7 +12,7 @@ Only **Current** translations are applied. Other pages use the pinned English so
 | `getting_started/installation/cpu.s390x.inc.md` | Current | `4f2c052fac45117d684fbb35ca2256c55cf16897` | `4f2c052fac45117d684fbb35ca2256c55cf16897` |
 | `getting_started/installation/cpu.x86.inc.md` | Current | `8e6669cd536915d0f150814857b6adcbf41370e1` | `8e6669cd536915d0f150814857b6adcbf41370e1` |
 | `getting_started/installation/gpu.apple.inc.md` | Current | `97228132e33d45bd17dde8447e03d86f5f31a548` | `97228132e33d45bd17dde8447e03d86f5f31a548` |
-| `getting_started/installation/gpu.cuda.inc.md` | Current | `988ae0dcabd6a2d9be3bff08c07e205b11b5c8ba` | `988ae0dcabd6a2d9be3bff08c07e205b11b5c8ba` |
+| `getting_started/installation/gpu.cuda.inc.md` | Review needed | `988ae0dcabd6a2d9be3bff08c07e205b11b5c8ba` | `90a84f71dedc9ffc0f4d4e52f7c9fe24165c6c76` |
 | `getting_started/installation/gpu.md` | Current | `fc8d9148c56b8f07f90bb4ce96771d4448388372` | `fc8d9148c56b8f07f90bb4ce96771d4448388372` |
 | `getting_started/installation/gpu.rocm.inc.md` | Current | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` |
 | `getting_started/installation/gpu.xpu.inc.md` | Current | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` |
