@@ -1,13 +1,11 @@
 # Translation status
 
-13 current, 2 awaiting review, 249 without a Korean file. Counts include snippets and exclude the custom home and templates.
+15 current, 0 awaiting review, 249 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
 | File | Status | Published | Priority | Reviewed blob | Upstream blob |
 | --- | --- | --- | --- | --- | --- |
-| [`getting_started/installation/gpu.cuda.inc.md`](../docs/getting_started/installation/gpu.cuda.inc.md) | Review needed | Partial | P1 | `988ae0dcabd6a2d9be3bff08c07e205b11b5c8ba` | `1127905d1e1fa1fe508579173f53d7447732d4cb` |
-| [`getting_started/installation/python_env_setup.inc.md`](../docs/getting_started/installation/python_env_setup.inc.md) | Review needed | Partial | P1 | `17472e9b8da9caa12ee0442cb81505fafb3d5a1d` | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` |
 | [`configuration/README.md`](../docs/configuration/README.md) | Current | Korean | - | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` |
 | [`getting_started/installation/README.md`](../docs/getting_started/installation/README.md) | Current | Korean | - | `a0eb5630205699aff01a7bd4e5c6194675389d79` | `a0eb5630205699aff01a7bd4e5c6194675389d79` |
 | [`getting_started/installation/cpu.apple.inc.md`](../docs/getting_started/installation/cpu.apple.inc.md) | Current | Korean | - | `479b6d2c011a438653fb24c8969383087bd780d6` | `479b6d2c011a438653fb24c8969383087bd780d6` |
@@ -16,9 +14,11 @@
 | [`getting_started/installation/cpu.s390x.inc.md`](../docs/getting_started/installation/cpu.s390x.inc.md) | Current | Korean | - | `4f2c052fac45117d684fbb35ca2256c55cf16897` | `4f2c052fac45117d684fbb35ca2256c55cf16897` |
 | [`getting_started/installation/cpu.x86.inc.md`](../docs/getting_started/installation/cpu.x86.inc.md) | Current | Korean | - | `8e6669cd536915d0f150814857b6adcbf41370e1` | `8e6669cd536915d0f150814857b6adcbf41370e1` |
 | [`getting_started/installation/gpu.apple.inc.md`](../docs/getting_started/installation/gpu.apple.inc.md) | Current | Korean | - | `97228132e33d45bd17dde8447e03d86f5f31a548` | `97228132e33d45bd17dde8447e03d86f5f31a548` |
+| [`getting_started/installation/gpu.cuda.inc.md`](../docs/getting_started/installation/gpu.cuda.inc.md) | Current | Korean | - | `1127905d1e1fa1fe508579173f53d7447732d4cb` | `1127905d1e1fa1fe508579173f53d7447732d4cb` |
 | [`getting_started/installation/gpu.md`](../docs/getting_started/installation/gpu.md) | Current | Korean | - | `fc8d9148c56b8f07f90bb4ce96771d4448388372` | `fc8d9148c56b8f07f90bb4ce96771d4448388372` |
 | [`getting_started/installation/gpu.rocm.inc.md`](../docs/getting_started/installation/gpu.rocm.inc.md) | Current | Korean | - | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` |
 | [`getting_started/installation/gpu.xpu.inc.md`](../docs/getting_started/installation/gpu.xpu.inc.md) | Current | Korean | - | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` |
+| [`getting_started/installation/python_env_setup.inc.md`](../docs/getting_started/installation/python_env_setup.inc.md) | Current | Korean | - | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` |
 | [`getting_started/quickstart.md`](../docs/getting_started/quickstart.md) | Current | Korean | - | `879035604462d13be94f7795357bdd701298726d` | `879035604462d13be94f7795357bdd701298726d` |
 | [`usage/README.md`](../docs/usage/README.md) | Current | Korean | - | `219bde67a741558f0010e96d68a7f8f7d5bae8a9` | `219bde67a741558f0010e96d68a7f8f7d5bae8a9` |
 

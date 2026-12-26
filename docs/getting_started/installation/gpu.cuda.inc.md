@@ -7,6 +7,7 @@ vLLM에는 미리 컴파일한 C++ 및 CUDA(13.0) 바이너리가 포함됩니�
 --8<-- [start:requirements]
 
 - GPU의 연산 능력(Compute Capability)이 7.5 이상이어야 합니다(예: T4, RTX20xx, A100, L4, H100, B200 등).
+- vLLM이 실행 중에 일부 커널을 컴파일하므로 `gcc`와 `g++` 같은 C/C++ 컴파일러가 필요합니다.
 
 --8<-- [end:requirements]
 --8<-- [start:set-up-using-python]
@@ -33,13 +34,14 @@ vllm download-kernels
     vllm download-kernels
     ```
 
-`vllm download-kernels`는 설치된 [FlashInfer](https://docs.flashinfer.ai/)와 CUDA 버전에 맞춰
+`vllm download-kernels` 명령은 설치된 [FlashInfer](https://docs.flashinfer.ai/)와 CUDA 버전에 맞춰
 미리 컴파일한 커널을 설치합니다. 이 커널이 없으면 vLLM은 시작할 때
-커널을 다운로드하고 컴파일하며 경고를 기록합니다. 이 때문에 Ampere 이후 세대의 GPU,
+커널을 다운로드하고 컴파일하며 경고를 기록합니다. 이 때문에 Ampere 세대 이상의 GPU,
 **특히 Blackwell**에서는 시작 시간이 몇 분 더 걸릴 수 있습니다.
-vLLM을 설치하거나 업그레이드할 때마다 같은 Python 환경에서 이 명령을 실행하세요.
-직접 만든 컨테이너 이미지에서도 실행하세요. 커널은 특정 FlashInfer 버전에 종속됩니다.
-버전이 맞지 않으면 FlashInfer를 가져올 수 없으므로 업그레이드할 때 커널도 갱신해야 합니다.
+vLLM을 설치하거나 업그레이드할 때마다 해당 Python 환경에서 이 명령을 실행하세요.
+직접 만든 컨테이너 이미지에서도 실행하세요. 이 명령은 GPU 없이도 실행할 수 있습니다.
+커널은 FlashInfer 버전별로 제공됩니다. FlashInfer는 버전이 맞지 않는 커널을 무시하므로
+업그레이드 후에는 커널도 갱신해야 합니다.
 CUDA 12.9 미만을 대상으로 빌드한 PyTorch를 사용하면 `flashinfer-cubin`만 설치됩니다.
 FlashInfer에서 해당 버전용 `flashinfer-jit-cache`를 배포하지 않기 때문입니다.
 CUDA 버전을 직접 지정하거나 나이틀리 커널을 사용하려면
@@ -574,4 +576,4 @@ docker run --runtime nvidia --gpus all \
 
 --8<-- [end:supported-features]
 
-<!-- upstream-blob: 988ae0dcabd6a2d9be3bff08c07e205b11b5c8ba -->
+<!-- upstream-blob: 1127905d1e1fa1fe508579173f53d7447732d4cb -->
