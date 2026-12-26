@@ -23,7 +23,8 @@ class SyncTest(unittest.TestCase):
         self.docs.mkdir()
         (self.root / "home.md").write_text("# Local home\n\n[Guide](guide.md){ .md-button }\n")
         (self.root / "scripts").mkdir()
-        shutil.copy(ROOT / "scripts/sync_upstream.py", self.root / "scripts")
+        for name in ("sync_upstream.py", "merge_translation.py"):
+            shutil.copy(ROOT / "scripts" / name, self.root / "scripts")
         self.git("init", "-q")
         (self.source / "README.md").write_text("# Home")
         (self.source / "guide.md").write_text("English")
@@ -69,6 +70,38 @@ class SyncTest(unittest.TestCase):
         self.run_script()
         self.run_script("--stage")
         self.assertEqual(source.read_text(), "English")
+
+    def test_mixed_build_uses_reviewed_mirror_history_across_updates(self):
+        source = self.source / "guide.md"
+        source.write_text("Intro\n\nOld.\n\nEnd.\n")
+        self.commit()
+        blob = self.git("rev-parse", "HEAD:docs/guide.md")
+        translation = f"<!-- upstream-blob: {blob} -->\nIntro KO\n\nOld KO.\n\nEnd KO.\n"
+        self.page.write_text(translation)
+        self.run_script()
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "upstream"], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                        "commit", "-qm", "mirror"], cwd=self.root, check=True)
+        for value in ("New.", "Newer."):
+            source.write_text(f"Intro\n\n{value}\n\nEnd.\n")
+            self.commit()
+            self.run_script()
+            self.assertIn("Review needed | Partial | P2", self.report.read_text())
+            self.assertEqual(self.run_script("--stage"), self.report.read_text())
+            self.assertEqual(source.read_text(), f"Intro KO\n\n{value}\n\nEnd KO.\n")
+            self.assertEqual(self.page.read_text(), translation)
+
+        # A mismatched Korean include cannot be substituted into a new source.
+        self.page.write_text(translation + '\n--8<-- "wrong"\n')
+        self.run_script("--stage")
+        self.assertEqual(source.read_text(), "Intro\n\nNewer.\n\nEnd.\n")
+        self.page.write_text(translation)
+        source.write_text("Intro\n\nOld.\n\nEnd.\n")
+        self.commit()
+        self.assertIn("Current | Korean", self.run_script())
+        self.run_script("--stage")
+        self.assertEqual(source.read_text(), translation)
 
     def test_move_delete_and_path_reuse(self):
         self.run_script()
@@ -156,7 +189,9 @@ class SyncTest(unittest.TestCase):
         self.page.unlink()
         subprocess.run([sys.executable, "scripts/sync_upstream.py", "--status"],
                        cwd=self.root, check=True, capture_output=True)
-        self.assertNotIn("guide.md", self.report.read_text())
+        tracked, backlog = self.report.read_text().split("## Untranslated Markdown files")
+        self.assertNotIn("guide.md", tracked)
+        self.assertIn("guide.md", backlog)
 
 
 if __name__ == "__main__":

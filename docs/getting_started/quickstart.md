@@ -208,7 +208,6 @@ for output in outputs:
 ## 온라인 서빙 {#online-serving}
 
 vLLM을 OpenAI API 프로토콜을 구현한 서버로 배포하면 OpenAI API를 이용하던 애플리케이션에서 호출 방식을 유지한 채 vLLM으로 전환할 수 있습니다.
-
 기본 서버 주소는 `http://localhost:8000`입니다. `--host`와 `--port` 인수로 주소와 포트를 바꿀 수 있습니다. 서버는 현재 한 번에 모델 하나를 제공하며 [모델 목록 조회](https://platform.openai.com/docs/api-reference/models/list), [채팅 완성 생성](https://platform.openai.com/docs/api-reference/chat/completions/create), [텍스트 완성 생성](https://platform.openai.com/docs/api-reference/completions/create) 등의 엔드포인트를 지원합니다.
 
 다음 명령으로 [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) 모델을 사용하는 vLLM 서버를 시작하세요.

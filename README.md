@@ -18,12 +18,29 @@ Translations use the same Markdown paths, extensions, generated-content markers 
 | --- | --- |
 | New or untranslated page | English source |
 | Matching blob and snippet directives | Korean translation |
-| Changed source, missing or ambiguous marker, or different snippet directives | Latest pinned English source until reviewed |
+| Changed source with a usable reviewed version | Reuse matching Korean blocks in the latest source. New and edited blocks stay in English. Deleted blocks disappear. |
+| Missing history, ambiguous marker, mismatched translation structure or no usable matches | Latest pinned English file until reviewed |
 | Source deleted or moved | No overlay at the old path. Upstream redirects remain in effect. A new path starts in English. |
 | Translation removed | English source |
 | Images, examples, generators, or API code changed | Rebuilt from the pinned checkout |
 
 The sync never edits `docs/`. A unique identical blob at a different path is a move candidate. Verify it and move the translation with `git mv` after checking relative links. For moves with edits, inspect `git log --name-status -M -- upstream/docs/`. Includes such as `*.inc.md` are tracked independently, so a translated page may contain a newly updated English section. Changes in other files can still require editorial review.
+
+### Partial translations
+
+The [block matcher](scripts/merge_translation.py) reads the reviewed English file from the history of the same mirror path. Use a full clone of **this repository** for local work. The upstream vLLM checkout can stay shallow. Each build compares against the last human review, even after several upstream updates.
+
+Keep the order and boundaries of paragraphs, headings, list items, tables and code blocks aligned with the reviewed English source. Blocks must match the current English text exactly within their heading, snippet and tab context. Repeated text requires the same occurrence count and identical translations. Front matter, fenced code, tabs and snippet directives come from the latest source during partial publication. For example, an updated Python version in a shell command takes effect without dropping the Korean introduction.
+
+The matcher checks structure and link targets. It cannot establish meaning or detect every reordering of similar paragraphs. Review the full file, especially when the context of an unchanged paragraph has changed. Never advance a marker just to suppress an issue.
+
+### Review queue
+
+The [status report](upstream/STATUS.md) lists pending reviews first, then current translations and the untranslated backlog by directory. Counts cover Markdown files, including shared snippets. P1 covers Getting Started, complete fallback and missing sources. P2 covers other partial translations.
+
+The [issue workflow](.github/workflows/translation-review.yml) runs independently of deployment after successful syncs, relevant pushes to `main`, or manual dispatch. It creates one issue per affected translation, updates the diff as the source changes, closes it when review is complete or the translation is retired, and reopens it if the same path needs review again. Untranslated files stay in the backlog. Only marked issues owned by `github-actions[bot]` are managed. Keep discussion in comments since the bot maintains the title and body.
+
+Preview pending issue text locally with `python3 scripts/review_issues.py`. For a changed file, compare both versions of the English source, update the Korean file and follow the [review steps](#add-a-translation). Check that the file returns to **Current** before submitting.
 
 ## Upstream sync
 

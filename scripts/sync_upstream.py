@@ -4,7 +4,14 @@ import argparse
 import re
 import shutil
 import subprocess
+from dataclasses import dataclass
+from itertools import groupby
 from pathlib import Path
+
+if __package__:
+    from .merge_translation import merge_translation
+else:
+    from merge_translation import merge_translation
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +81,44 @@ def snippets(text: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.lstrip().startswith("--8<--")]
 
 
-def translations(sources: dict[Path, tuple[str, bytes]], stage: Path | None = None) -> str:
-    """Use the same decision for the report and for the actual build."""
+@dataclass
+class Review:
+    path: Path
+    status: str
+    reviewed: str | None
+    current: str | None
+    mode: str
+    baseline: str | None = None
+
+    @property
+    def priority(self):
+        if self.status == "Current":
+            return "-"
+        if self.mode != "Partial" or self.path.parts[0] == "getting_started":
+            return "P1"
+        return "P2"
+
+
+def reviewed_source(path: Path, blob: str) -> str | None:
+    """Only use an English baseline recorded for this path in the mirror."""
+    if not (ROOT / ".git").exists():
+        return None
+    mirror = (MIRROR / path).relative_to(ROOT)
+    history = git(ROOT, "log", "--format=", "--raw", "--no-abbrev", "--no-renames",
+                  "--", f":(literal){mirror}")
+    for line in history.splitlines():
+        if not line.startswith(b":"):
+            continue
+        _, mode, _, new_blob, change, _ = line.split(maxsplit=5)
+        if mode in (b"100644", b"100755") and new_blob == blob.encode():
+            return git(ROOT, "cat-file", "blob", blob).decode("utf-8")
+        if change in (b"A", b"D"):
+            break  # Never borrow translations from a previous use of this path.
+    return None
+
+
+def reviews(sources: dict[Path, tuple[str, bytes]], stage: Path | None = None) -> list[Review]:
+    """Use the same decision for the report, issue tracker and actual build."""
     docs = ROOT / "docs"
     entries = []
     if docs.is_symlink() or any(path.is_symlink() for path in docs.rglob("*")):
@@ -88,39 +131,75 @@ def translations(sources: dict[Path, tuple[str, bytes]], stage: Path | None = No
         markers = SOURCE_BLOB.findall(text)
         reviewed = markers[0] if len(markers) == 1 and text.count("<!-- upstream-blob:") == 1 else None
         source = sources.get(path)
+        overlay = None
+        baseline = None
+        mode = "English"
         if source is None:
             status = "Source missing"
+            mode = "Removed"
             matches = [p for p, (blob, _) in sources.items() if blob == reviewed]
             if len(matches) == 1:
-                status += f" · identical source at `{matches[0].as_posix()}`"
+                status += f" - identical source at `{matches[0].as_posix()}`"
         elif reviewed is None:
             status = "Source blob needed"
         elif reviewed != source[0]:
             status = "Review needed"
+            baseline = reviewed_source(path, reviewed)
+            if baseline is not None and snippets(text) == snippets(baseline):
+                latest = source[1].decode("utf-8")
+                overlay = merge_translation(baseline, SOURCE_BLOB.sub("", text), latest)
+                if overlay and snippets(overlay) == snippets(latest):
+                    mode = "Partial"
+                else:
+                    overlay = None
         elif snippets(text) != snippets(source[1].decode("utf-8")):
             status = "Snippet mismatch"
         else:
             status = "Current"
-            if stage is not None:
-                shutil.copyfile(page, stage / path)
-        current = source[0] if source else "—"
-        entries.append(f"| `{path.as_posix()}` | {status} | `{reviewed or '—'}` | `{current}` |")
+            overlay = text
+            mode = "Korean"
+        if source and stage is not None:
+            (stage / path).write_bytes(overlay.encode("utf-8") if overlay else source[1])
+        entries.append(Review(path, status, reviewed, source[0] if source else None, mode, baseline))
+    return entries
 
+
+def translations(sources: dict[Path, tuple[str, bytes]], stage: Path | None = None) -> str:
+    entries = reviews(sources, stage)
+    pending = [r for r in entries if r.status != "Current"]
+    untranslated = sorted(p for p in sources.keys() - {r.path for r in entries}
+                          if p.as_posix() not in ("README.md", "index.md") and not p.name.endswith(".template.md"))
     lines = [
         "# Translation status", "",
-        "Only **Current** translations are applied. Other pages use the pinned English source.",
-        "", "| Page | Status | Reviewed blob | Upstream blob |", "| --- | --- | --- | --- |",
+        f"{len(entries) - len(pending)} current, {len(pending)} awaiting review, "
+        f"{len(untranslated)} without a Korean file. Counts include snippets and exclude the custom home and templates.",
+        "",
+        "**Partial** keeps matched Korean blocks and takes everything else from the latest English file. "
+        "Review P1 files first (Getting Started, full fallback or missing source), then P2.",
+        "", "| File | Status | Published | Priority | Reviewed blob | Upstream blob |", "| --- | --- | --- | --- | --- | --- |",
     ]
-    return "\n".join(lines + entries) + "\n"
+    for r in sorted(entries, key=lambda r: (r.priority == "-", r.priority, r.path)):
+        lines.append(f"| [`{r.path}`](../docs/{r.path}) | {r.status} | {r.mode} | {r.priority} "
+                     f"| `{r.reviewed or '-'}` | `{r.current or '-'}` |")
+    lines += ["", "## Untranslated Markdown files", ""]
+    for folder, group in groupby(untranslated, key=lambda p: p.parts[0]):
+        paths = list(group)
+        lines += ["<details>", f"<summary>{folder} ({len(paths)})</summary>", ""]
+        lines += [f"- [`{p}`](docs/{p})" for p in paths]
+        lines += ["", "</details>", ""]
+    return "\n".join(lines)
 
 
-def refresh_status() -> None:
+def mirror_sources() -> dict[Path, tuple[str, bytes]]:
     paths = [p for p in mirror_paths() if p.suffix == ".md" and p.is_file()]
     if not paths or not REVISION.exists():
         raise SystemExit("Missing upstream snapshot")
     blobs = git(ROOT, "hash-object", "--no-filters", *map(str, paths)).decode("ascii").splitlines()
-    sources = {p.relative_to(MIRROR): (blob, p.read_bytes()) for p, blob in zip(paths, blobs, strict=True)}
-    report = translations(sources)
+    return {p.relative_to(MIRROR): (blob, p.read_bytes()) for p, blob in zip(paths, blobs, strict=True)}
+
+
+def refresh_status() -> None:
+    report = translations(mirror_sources())
     STATUS.write_text(report, encoding="utf-8")
     print(report, end="")
 
