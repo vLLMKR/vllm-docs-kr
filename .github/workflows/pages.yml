@@ -35,6 +35,7 @@ jobs:
       pages: read
     outputs:
       pages_url: ${{ steps.pages.outputs.url }}
+      home_sha256: ${{ steps.check.outputs.home_sha256 }}
     steps:
       - name: Check out documentation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,6 +56,12 @@ jobs:
             exit 1
           fi
 
+      - name: Require the production domain
+        if: github.event.repository.fork == false && steps.pages.outputs.url != 'https://docs.vllm.kr/'
+        run: |
+          echo '::error::Configure GitHub Pages for GitHub Actions and https://docs.vllm.kr/ before publishing.'
+          exit 1
+
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -72,9 +79,11 @@ jobs:
         run: python3 scripts/rewrite_doc_links.py
 
       - name: Check document links, home and navigation
+        id: check
         run: |
           python3 scripts/rewrite_doc_links.py --check
           python3 scripts/check_site.py
+          echo "home_sha256=$(sha256sum site/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Upload GitHub Pages artifact
         if: steps.pages.outputs.url != ''
@@ -96,3 +105,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Verify the published home page
+        env:
+          SITE_URL: ${{ needs.build.outputs.pages_url }}
+          HOME_SHA256: ${{ needs.build.outputs.home_sha256 }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 15 "${SITE_URL}?deploy=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$attempt" -o home.html &&
+               [[ "$(sha256sum home.html | cut -d' ' -f1)" == "$HOME_SHA256" ]]; then
+              echo "Verified $SITE_URL against the published build"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The published home page does not match the build at $SITE_URL"
+          exit 1

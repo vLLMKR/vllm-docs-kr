@@ -54,7 +54,9 @@ Open <http://127.0.0.1:8000/> for the preview. Restart the preview after editing
 
 ## GitHub Pages
 
-The [Pages workflow](.github/workflows/pages.yml) runs tests, a strict build and a rendered HTML check before deployment. The workflow reads the configured Pages URL for each build. Compare the deployed `<meta name="vllm-revision">` with [upstream/REVISION](upstream/REVISION) to verify the source snapshot.
+The [Pages workflow](.github/workflows/pages.yml) runs tests, a strict build and a rendered HTML check before deployment. For the production repository, it requires GitHub Pages to use GitHub Actions and `https://docs.vllm.kr/` so that canonical links and the sitemap use the correct domain. After deployment it compares the SHA-256 digest of the live home page with the built file. Compare the deployed `<meta name="vllm-revision">` with [upstream/REVISION](upstream/REVISION) to verify the source snapshot.
+
+After a repository transfer, check the new owner's Pages eligibility, set the custom domain to `docs.vllm.kr`, and point the DNS-only `docs` CNAME at the owner's Pages hostname (currently `vllmkr.github.io`). Confirm HTTPS is enforced. Rerun the entire workflow to rebuild with the restored domain.
 
 After MkDocs generates the site, [the link rewrite](scripts/rewrite_doc_links.py) changes `docs.vllm.ai` hyperlinks to `https://docs.vllm.kr/` when the destination page and any requested anchor exist. It handles `/en/latest/`, `/en/stable/`, legacy HTML paths, and the old LLM and sampling parameter references. Links to separate projects such as TPU and Ascend stay external when those pages are absent. The check fails if a convertible link remains or a local destination is missing. This publication step leaves Markdown, code examples and the live preview unchanged.
 
