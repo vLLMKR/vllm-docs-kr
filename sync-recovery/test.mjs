@@ -53,3 +53,19 @@ test("never infer a missed run from a failed API query", async t => {
 	await assert.rejects(worker.scheduled(event, env), /history failed: 503/);
 	assert.equal(api.mock.callCount(), 1);
 });
+
+test("check the intended Korean mornings including leap years", async t => {
+	const api = t.mock.method(globalThis, "fetch", async () =>
+		Response.json({ workflow_runs: [completed("success")] }));
+	for (let month = 0; month < 48; month++) {
+		const last = new Date(Date.UTC(2027, month + 1, 0)).getUTCDate();
+		for (const day of [4, 9, 14, 19, 24, 28, 29, 30, 31]) {
+			if (day > last) continue;
+			const scheduledTime = Date.UTC(2027, month, day, 21, 30);
+			const before = api.mock.callCount();
+			await worker.scheduled({ scheduledTime }, env);
+			const expected = day === last || day % 5 === 4;
+			assert.equal(api.mock.callCount() - before, Number(expected));
+		}
+	}
+});

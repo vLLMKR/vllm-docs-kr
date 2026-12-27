@@ -4,6 +4,10 @@ type Run = { status: string; conclusion: string | null };
 
 export default {
 	async scheduled(event, env) {
+		// Cloudflare cannot combine the last day (L) and a list in one trigger.
+		const koreanDay = new Date(event.scheduledTime + 9 * 3600_000).getUTCDate();
+		if (![1, 5, 10, 15, 20, 25, 30].includes(koreanDay)) return;
+
 		if (!env.SYNC_TOKEN) throw new Error("Missing SYNC_TOKEN");
 		const headers = {
 			Authorization: `Bearer ${env.SYNC_TOKEN}`,

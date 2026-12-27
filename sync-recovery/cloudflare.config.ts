@@ -11,6 +11,6 @@ export default defineConfig({
 		limits: { cpuMs: 10 },
 		observability: { enabled: false },
 		env: { SYNC_TOKEN: bindings.secret() },
-		triggers: [triggers.scheduled({ schedule: "30 21 4,9,14,19,24,29,L * *" })], // 06:30 KST the following day
+		triggers: [triggers.scheduled({ schedule: "30 21 4,9,14,19,24,28-31 * *" })], // 06:30 KST the following day
 	},
 });
