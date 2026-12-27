@@ -1,6 +1,6 @@
 # Translation status
 
-15 current, 0 awaiting review, 249 without a Korean file. Counts include snippets and exclude the custom home and templates.
+15 current, 0 awaiting review, 251 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
@@ -190,7 +190,7 @@
 </details>
 
 <details>
-<summary>features (70)</summary>
+<summary>features (72)</summary>
 
 - [`features/README.md`](docs/features/README.md)
 - [`features/amd_kernels.md`](docs/features/amd_kernels.md)
@@ -207,8 +207,10 @@
 - [`features/index_cache.md`](docs/features/index_cache.md)
 - [`features/initialized_snapshots.md`](docs/features/initialized_snapshots.md)
 - [`features/interleaved_thinking.md`](docs/features/interleaved_thinking.md)
+- [`features/kv_events.md`](docs/features/kv_events.md)
 - [`features/kv_offloading_usage.md`](docs/features/kv_offloading_usage.md)
 - [`features/lora.md`](docs/features/lora.md)
+- [`features/mooncake_connector_compatibility.md`](docs/features/mooncake_connector_compatibility.md)
 - [`features/mooncake_connector_usage.md`](docs/features/mooncake_connector_usage.md)
 - [`features/mooncake_ec_connector_usage.md`](docs/features/mooncake_ec_connector_usage.md)
 - [`features/mooncake_store_connector_usage.md`](docs/features/mooncake_store_connector_usage.md)
