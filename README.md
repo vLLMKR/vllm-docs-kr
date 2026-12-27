@@ -44,7 +44,9 @@ Preview pending issue text locally with `python3 scripts/review_issues.py`. For 
 
 ## Upstream sync
 
-The [sync workflow](.github/workflows/sync-upstream.yml) runs daily at 12:17 KST and can be run manually from the repository's default branch. It checks out the full file tree at the tip of `vllm-project/vllm:main` with depth 1 and mirrors the tracked Markdown under [`upstream/docs/`](upstream/docs/). [`upstream/REVISION`](upstream/REVISION) records the upstream commit used by the site. It advances even when the Markdown is unchanged, so the build picks up changes to generated references and assets.
+The [sync workflow](.github/workflows/sync-upstream.yml) runs daily at 12:17 KST and can be run manually from the repository's default branch. Recovery runs at 14:43 and 18:27 KST check for a successful default-branch sync since 12:17 KST, including manual runs. If none is confirmed or the run history is unavailable, they retry the sync. Otherwise they skip the snapshot and push steps. The Actions summary links the previous success or records the recovery attempt. Manual runs always sync. All three schedules depend on GitHub Actions, so a prolonged outage can still require a manual run.
+
+The sync checks out the full file tree at the tip of `vllm-project/vllm:main` with depth 1 and mirrors the tracked Markdown under [`upstream/docs/`](upstream/docs/). [`upstream/REVISION`](upstream/REVISION) records the upstream commit used by the site. It advances even when the Markdown is unchanged, so the build picks up changes to generated references and assets.
 
 Each run mirrors added, changed and removed Markdown and refreshes the report. The Actions summary shows translation decisions and changed paths. The workflow commits only `upstream/` using `GITHUB_TOKEN`. The Pages workflow listens for a successful sync that advances the default branch. A failed build leaves the previous deployment online. Check the build log and rerun Pages after fixing the cause.
 
