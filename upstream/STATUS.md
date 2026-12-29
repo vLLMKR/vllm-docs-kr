@@ -1,6 +1,6 @@
 # Translation status
 
-22 current, 0 awaiting review, 242 without a Korean file. Counts include snippets and exclude the custom home and templates.
+22 current, 0 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
@@ -197,27 +197,26 @@
 </details>
 
 <details>
-<summary>features (70)</summary>
+<summary>features (69)</summary>
 
 - [`features/README.md`](docs/features/README.md)
 - [`features/amd_kernels.md`](docs/features/amd_kernels.md)
 - [`features/automatic_prefix_caching.md`](docs/features/automatic_prefix_caching.md)
 - [`features/batch_invariance.md`](docs/features/batch_invariance.md)
 - [`features/context_extension.md`](docs/features/context_extension.md)
-- [`features/cross_encoder_cache.md`](docs/features/cross_encoder_cache.md)
 - [`features/custom_arguments.md`](docs/features/custom_arguments.md)
 - [`features/custom_logitsprocs.md`](docs/features/custom_logitsprocs.md)
 - [`features/disagg_encoder.md`](docs/features/disagg_encoder.md)
 - [`features/disagg_prefill.md`](docs/features/disagg_prefill.md)
-- [`features/ec_cpu_connector.md`](docs/features/ec_cpu_connector.md)
 - [`features/engram.md`](docs/features/engram.md)
 - [`features/index_cache.md`](docs/features/index_cache.md)
 - [`features/initialized_snapshots.md`](docs/features/initialized_snapshots.md)
 - [`features/interleaved_thinking.md`](docs/features/interleaved_thinking.md)
+- [`features/kv_events.md`](docs/features/kv_events.md)
 - [`features/kv_offloading_usage.md`](docs/features/kv_offloading_usage.md)
 - [`features/lora.md`](docs/features/lora.md)
+- [`features/mooncake_connector_compatibility.md`](docs/features/mooncake_connector_compatibility.md)
 - [`features/mooncake_connector_usage.md`](docs/features/mooncake_connector_usage.md)
-- [`features/mooncake_ec_connector_usage.md`](docs/features/mooncake_ec_connector_usage.md)
 - [`features/mooncake_store_connector_usage.md`](docs/features/mooncake_store_connector_usage.md)
 - [`features/moriio_connector_usage.md`](docs/features/moriio_connector_usage.md)
 - [`features/multimodal_inputs.md`](docs/features/multimodal_inputs.md)

@@ -44,7 +44,9 @@ Preview pending issue text locally with `python3 scripts/review_issues.py`. For 
 
 ## Upstream sync
 
-The [sync workflow](.github/workflows/sync-upstream.yml) runs daily at 12:17 KST and can be run manually from the repository's default branch. It checks out the full file tree at the tip of `vllm-project/vllm:main` with depth 1 and mirrors the tracked Markdown under [`upstream/docs/`](upstream/docs/). [`upstream/REVISION`](upstream/REVISION) records the upstream commit used by the site. It advances even when the Markdown is unchanged, so the build picks up changes to generated references and assets.
+The [sync workflow](.github/workflows/sync-upstream.yml) runs daily at 12:17 KST and can be run manually from the repository's default branch. Recovery runs at 14:43 and 18:27 KST check for a successful default-branch sync since 12:17 KST, including manual runs. If none is confirmed or the run history is unavailable, they retry the sync. Otherwise they skip the snapshot and push steps. The Actions summary links the previous success or records the recovery attempt. Manual runs always sync. An independent [Cloudflare Worker](sync-recovery/) checks GitHub at 06:30 KST on the 1st, 5th, 10th, 15th, 20th, 25th and 30th of each month (no 30th in February). One UTC trigger runs at 21:30 on days 4, 9, 14, 19, 24 and 28 through 31. The Worker checks the Korean date and immediately exits on extra month-end dates without contacting GitHub. It checks the latest ten sync runs on `main` since the previous day's 12:17 KST slot. If none succeeded and none are active, it dispatches the existing workflow once. Failed API reads raise an error without dispatching. GitHub must still be able to run the workflow. Check Worker invocation errors and GitHub Actions if the mirror stops advancing.
+
+The sync checks out the full file tree at the tip of `vllm-project/vllm:main` with depth 1 and mirrors the tracked Markdown under [`upstream/docs/`](upstream/docs/). [`upstream/REVISION`](upstream/REVISION) records the upstream commit used by the site. It advances even when the Markdown is unchanged, so the build picks up changes to generated references and assets.
 
 Each run mirrors added, changed and removed Markdown and refreshes the report. The Actions summary shows translation decisions and changed paths. The workflow commits only `upstream/` using `GITHUB_TOKEN`. The Pages workflow listens for a successful sync that advances the default branch. A failed build leaves the previous deployment online. Check the build log and rerun Pages after fixing the cause.
 
@@ -52,6 +54,19 @@ To run the same sync locally from the translation repository, pass the path to a
 
 ```sh
 python3 scripts/sync_upstream.py /path/to/vllm-checkout
+```
+
+### Cloudflare recovery Worker
+
+The Worker has no public route, preview URL or storage. Use a fine-grained token scoped to `vLLMKR/vllm-docs-kr` with Actions read and write. Store it as the `SYNC_TOKEN` secret and rotate it before expiry. Never commit the token. For the first deployment, provide a private file containing `SYNC_TOKEN=<value>` with `--secrets-file` and remove it after upload. Later deployments keep the existing secret. GitHub Pages deployment does not update this Worker.
+
+```sh
+cd sync-recovery
+npm ci
+npm test
+npm run typecheck
+npm run deploy -- --dry-run
+npm run deploy
 ```
 
 ## Local preview and build
