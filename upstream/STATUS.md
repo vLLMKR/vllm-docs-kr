@@ -1,6 +1,6 @@
 # Translation status
 
-15 current, 0 awaiting review, 248 without a Korean file. Counts include snippets and exclude the custom home and templates.
+22 current, 0 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
@@ -21,6 +21,13 @@
 | [`getting_started/installation/python_env_setup.inc.md`](../docs/getting_started/installation/python_env_setup.inc.md) | Current | Korean | - | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` |
 | [`getting_started/quickstart.md`](../docs/getting_started/quickstart.md) | Current | Korean | - | `879035604462d13be94f7795357bdd701298726d` | `879035604462d13be94f7795357bdd701298726d` |
 | [`usage/README.md`](../docs/usage/README.md) | Current | Korean | - | `219bde67a741558f0010e96d68a7f8f7d5bae8a9` | `219bde67a741558f0010e96d68a7f8f7d5bae8a9` |
+| [`usage/faq.md`](../docs/usage/faq.md) | Current | Korean | - | `2c8680cb6f7b59c4ff201a22cf51fc949118e4da` | `2c8680cb6f7b59c4ff201a22cf51fc949118e4da` |
+| [`usage/metrics.md`](../docs/usage/metrics.md) | Current | Korean | - | `85b00875135bfdc5cf468e5ee185849a94ec6992` | `85b00875135bfdc5cf468e5ee185849a94ec6992` |
+| [`usage/reproducibility.md`](../docs/usage/reproducibility.md) | Current | Korean | - | `ef34855ef4ff479d56259655bb9ba67e48a5dd3c` | `ef34855ef4ff479d56259655bb9ba67e48a5dd3c` |
+| [`usage/security.md`](../docs/usage/security.md) | Current | Korean | - | `52146df139595c6da5ea1d6c573c0d367c8510f8` | `52146df139595c6da5ea1d6c573c0d367c8510f8` |
+| [`usage/troubleshooting.md`](../docs/usage/troubleshooting.md) | Current | Korean | - | `cf1e4206a030be269d23c1207cf430f08468c241` | `cf1e4206a030be269d23c1207cf430f08468c241` |
+| [`usage/usage_stats.md`](../docs/usage/usage_stats.md) | Current | Korean | - | `6225478d52d00e45a9b3c96b3287afd0af61a983` | `6225478d52d00e45a9b3c96b3287afd0af61a983` |
+| [`usage/v1_guide.md`](../docs/usage/v1_guide.md) | Current | Korean | - | `0046332d2137786d9c1b819ac0167106382587bd` | `0046332d2137786d9c1b819ac0167106382587bd` |
 
 ## Untranslated Markdown files
 
@@ -346,18 +353,5 @@
 - [`training/weight_updates/engines/staging.md`](docs/training/weight_updates/engines/staging.md)
 - [`training/weight_updates/layerwise.md`](docs/training/weight_updates/layerwise.md)
 - [`training/weight_updates/weight_checker.md`](docs/training/weight_updates/weight_checker.md)
-
-</details>
-
-<details>
-<summary>usage (7)</summary>
-
-- [`usage/faq.md`](docs/usage/faq.md)
-- [`usage/metrics.md`](docs/usage/metrics.md)
-- [`usage/reproducibility.md`](docs/usage/reproducibility.md)
-- [`usage/security.md`](docs/usage/security.md)
-- [`usage/troubleshooting.md`](docs/usage/troubleshooting.md)
-- [`usage/usage_stats.md`](docs/usage/usage_stats.md)
-- [`usage/v1_guide.md`](docs/usage/v1_guide.md)
 
 </details>
