@@ -1,11 +1,12 @@
 # Translation status
 
-22 current, 0 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
+21 current, 1 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
 | File | Status | Published | Priority | Reviewed blob | Upstream blob |
 | --- | --- | --- | --- | --- | --- |
+| [`getting_started/installation/gpu.rocm.inc.md`](../docs/getting_started/installation/gpu.rocm.inc.md) | Review needed | Partial | P1 | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` | `30185131aa8be922e0272c33744e0763e7a0c9dc` |
 | [`configuration/README.md`](../docs/configuration/README.md) | Current | Korean | - | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` |
 | [`getting_started/installation/README.md`](../docs/getting_started/installation/README.md) | Current | Korean | - | `a0eb5630205699aff01a7bd4e5c6194675389d79` | `a0eb5630205699aff01a7bd4e5c6194675389d79` |
 | [`getting_started/installation/cpu.apple.inc.md`](../docs/getting_started/installation/cpu.apple.inc.md) | Current | Korean | - | `479b6d2c011a438653fb24c8969383087bd780d6` | `479b6d2c011a438653fb24c8969383087bd780d6` |
@@ -16,7 +17,6 @@
 | [`getting_started/installation/gpu.apple.inc.md`](../docs/getting_started/installation/gpu.apple.inc.md) | Current | Korean | - | `97228132e33d45bd17dde8447e03d86f5f31a548` | `97228132e33d45bd17dde8447e03d86f5f31a548` |
 | [`getting_started/installation/gpu.cuda.inc.md`](../docs/getting_started/installation/gpu.cuda.inc.md) | Current | Korean | - | `1127905d1e1fa1fe508579173f53d7447732d4cb` | `1127905d1e1fa1fe508579173f53d7447732d4cb` |
 | [`getting_started/installation/gpu.md`](../docs/getting_started/installation/gpu.md) | Current | Korean | - | `fc8d9148c56b8f07f90bb4ce96771d4448388372` | `fc8d9148c56b8f07f90bb4ce96771d4448388372` |
-| [`getting_started/installation/gpu.rocm.inc.md`](../docs/getting_started/installation/gpu.rocm.inc.md) | Current | Korean | - | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` |
 | [`getting_started/installation/gpu.xpu.inc.md`](../docs/getting_started/installation/gpu.xpu.inc.md) | Current | Korean | - | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` | `ec6ccc08f51b642d312556e7915bdf6cff9cd28b` |
 | [`getting_started/installation/python_env_setup.inc.md`](../docs/getting_started/installation/python_env_setup.inc.md) | Current | Korean | - | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` | `4d63a1e51328167a8c1ec21a83ccc79c9cfa8128` |
 | [`getting_started/quickstart.md`](../docs/getting_started/quickstart.md) | Current | Korean | - | `879035604462d13be94f7795357bdd701298726d` | `879035604462d13be94f7795357bdd701298726d` |
@@ -209,6 +209,7 @@
 - [`features/disagg_encoder.md`](docs/features/disagg_encoder.md)
 - [`features/disagg_prefill.md`](docs/features/disagg_prefill.md)
 - [`features/engram.md`](docs/features/engram.md)
+- [`features/fast_start.md`](docs/features/fast_start.md)
 - [`features/index_cache.md`](docs/features/index_cache.md)
 - [`features/initialized_snapshots.md`](docs/features/initialized_snapshots.md)
 - [`features/interleaved_thinking.md`](docs/features/interleaved_thinking.md)
@@ -224,7 +225,6 @@
 - [`features/nixl_connector_usage.md`](docs/features/nixl_connector_usage.md)
 - [`features/peer_weight_loading.md`](docs/features/peer_weight_loading.md)
 - [`features/per_request_metrics.md`](docs/features/per_request_metrics.md)
-- [`features/preload.md`](docs/features/preload.md)
 - [`features/prompt_embeds.md`](docs/features/prompt_embeds.md)
 - [`features/quantization/README.md`](docs/features/quantization/README.md)
 - [`features/quantization/auto_awq.md`](docs/features/quantization/auto_awq.md)
