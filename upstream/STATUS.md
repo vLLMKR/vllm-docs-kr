@@ -1,6 +1,6 @@
 # Translation status
 
-20 current, 2 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
+19 current, 3 awaiting review, 241 without a Korean file. Counts include snippets and exclude the custom home and templates.
 
 **Partial** keeps matched Korean blocks and takes everything else from the latest English file. Review P1 files first (Getting Started, full fallback or missing source), then P2.
 
@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- |
 | [`getting_started/installation/gpu.rocm.inc.md`](../docs/getting_started/installation/gpu.rocm.inc.md) | Review needed | Partial | P1 | `a2b2bf90b655c38c8aaac12bbc6bf8e2bcac07ad` | `976c9a8c67925b7faa4eb99e9f64ee4a57929a41` |
 | [`usage/metrics.md`](../docs/usage/metrics.md) | Review needed | Partial | P2 | `85b00875135bfdc5cf468e5ee185849a94ec6992` | `886de0834682f4440ced17c09629ae5c56ad7062` |
+| [`usage/troubleshooting.md`](../docs/usage/troubleshooting.md) | Review needed | Partial | P2 | `cf1e4206a030be269d23c1207cf430f08468c241` | `678b5ac3d06b066253af6a37c5d3fac35d35208d` |
 | [`configuration/README.md`](../docs/configuration/README.md) | Current | Korean | - | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` | `9a1c3c9c0f63d478da1660a242a8a5f8994b1f9e` |
 | [`getting_started/installation/README.md`](../docs/getting_started/installation/README.md) | Current | Korean | - | `a0eb5630205699aff01a7bd4e5c6194675389d79` | `a0eb5630205699aff01a7bd4e5c6194675389d79` |
 | [`getting_started/installation/cpu.apple.inc.md`](../docs/getting_started/installation/cpu.apple.inc.md) | Current | Korean | - | `479b6d2c011a438653fb24c8969383087bd780d6` | `479b6d2c011a438653fb24c8969383087bd780d6` |
@@ -25,7 +26,6 @@
 | [`usage/faq.md`](../docs/usage/faq.md) | Current | Korean | - | `2c8680cb6f7b59c4ff201a22cf51fc949118e4da` | `2c8680cb6f7b59c4ff201a22cf51fc949118e4da` |
 | [`usage/reproducibility.md`](../docs/usage/reproducibility.md) | Current | Korean | - | `ef34855ef4ff479d56259655bb9ba67e48a5dd3c` | `ef34855ef4ff479d56259655bb9ba67e48a5dd3c` |
 | [`usage/security.md`](../docs/usage/security.md) | Current | Korean | - | `52146df139595c6da5ea1d6c573c0d367c8510f8` | `52146df139595c6da5ea1d6c573c0d367c8510f8` |
-| [`usage/troubleshooting.md`](../docs/usage/troubleshooting.md) | Current | Korean | - | `cf1e4206a030be269d23c1207cf430f08468c241` | `cf1e4206a030be269d23c1207cf430f08468c241` |
 | [`usage/usage_stats.md`](../docs/usage/usage_stats.md) | Current | Korean | - | `6225478d52d00e45a9b3c96b3287afd0af61a983` | `6225478d52d00e45a9b3c96b3287afd0af61a983` |
 | [`usage/v1_guide.md`](../docs/usage/v1_guide.md) | Current | Korean | - | `0046332d2137786d9c1b819ac0167106382587bd` | `0046332d2137786d9c1b819ac0167106382587bd` |
 
